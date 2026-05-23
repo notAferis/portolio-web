@@ -1,0 +1,190 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+
+type Props = CollectionEntry<'blog'>['data'];
+
+const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+---
+
+<html lang="en">
+	<head>
+		<BaseHead title={title} description={description} />
+	</head>
+
+	<body>
+		<Header />
+		<main class="animate-fade-in">
+			<article class="blog-article">
+				<div class="article-back">
+					<a href="/blog" class="back-link mono">&larr; Back to Blog</a>
+				</div>
+				
+				<header class="article-header">
+					<div class="article-meta mono">
+						<FormattedDate date={pubDate} />
+						{updatedDate && (
+							<span class="updated-date">
+								(Updated <FormattedDate date={updatedDate} />)
+							</span>
+						)}
+					</div>
+					<h1 class="article-title">{title}</h1>
+					<p class="article-description">{description}</p>
+				</header>
+
+				{heroImage && (
+					<div class="article-hero-wrapper">
+						<img src={heroImage.src} alt="" class="article-hero-image" />
+					</div>
+				)}
+
+				<div class="prose">
+					<slot />
+				</div>
+			</article>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	/* Article Containers */
+	.blog-article {
+		max-width: 720px;
+		margin: 0 auto;
+	}
+
+	.article-back {
+		margin-bottom: 2rem;
+	}
+
+	.back-link {
+		font-size: 0.85rem;
+		color: var(--text-secondary);
+		transition: var(--transition);
+	}
+
+	.back-link:hover {
+		color: var(--text-primary);
+		transform: translateX(-3px);
+	}
+
+	.article-header {
+		margin-bottom: 3rem;
+		text-align: center;
+	}
+
+	.article-meta {
+		font-size: 0.85rem;
+		color: var(--text-tertiary);
+		margin-bottom: 0.75rem;
+	}
+
+	.updated-date {
+		margin-left: 0.5rem;
+		font-style: italic;
+	}
+
+	.article-title {
+		font-size: 3rem;
+		line-height: 1.15;
+		margin-bottom: 1.25rem;
+		letter-spacing: -0.04em;
+	}
+
+	.article-description {
+		font-size: 1.2rem;
+		color: var(--text-secondary);
+		line-height: 1.5;
+		max-width: 600px;
+		margin: 0 auto;
+	}
+
+	.article-hero-wrapper {
+		width: 100%;
+		border-radius: var(--radius-lg);
+		border: 1px solid var(--border-color);
+		overflow: hidden;
+		margin-bottom: 3.5rem;
+		aspect-ratio: 16/9;
+		background-color: var(--bg-secondary);
+	}
+
+	.article-hero-image {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+	}
+
+	/* Prose Typographical Overrides for Reading Comfort */
+	.prose {
+		font-size: 1.125rem;
+		line-height: 1.8;
+		color: var(--text-secondary);
+	}
+
+	.prose :global(h2) {
+		font-size: 1.75rem;
+		margin-top: 2.5rem;
+		margin-bottom: 1rem;
+		letter-spacing: -0.02em;
+	}
+
+	.prose :global(h3) {
+		font-size: 1.35rem;
+		margin-top: 2rem;
+		margin-bottom: 0.75rem;
+		letter-spacing: -0.01em;
+	}
+
+	.prose :global(p) {
+		margin-bottom: 1.5rem;
+	}
+
+	.prose :global(ul), .prose :global(ol) {
+		margin-bottom: 1.5rem;
+		padding-left: 1.5rem;
+	}
+
+	.prose :global(li) {
+		margin-bottom: 0.5rem;
+	}
+
+	.prose :global(blockquote) {
+		border-left: 3px solid var(--text-primary);
+		padding-left: 1.5rem;
+		margin: 2rem 0;
+		font-style: italic;
+		color: var(--text-primary);
+	}
+
+	.prose :global(hr) {
+		border: none;
+		border-top: 1px solid var(--border-color);
+		margin: 3rem 0;
+	}
+
+	.prose :global(img) {
+		max-width: 100%;
+		border-radius: var(--radius-md);
+		border: 1px solid var(--border-color);
+		margin: 2rem 0;
+	}
+
+	@media (max-width: 768px) {
+		.article-title {
+			font-size: 2.25rem;
+		}
+		.article-description {
+			font-size: 1.1rem;
+		}
+		.prose {
+			font-size: 1.05rem;
+		}
+	}
+</style>

@@ -1,0 +1,921 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import { getCollection } from 'astro:content';
+import FormattedDate from '../components/FormattedDate.astro';
+
+// Fetch the latest 2 blog posts to display on the home page
+const latestPosts = (await getCollection('blog'))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 2);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+	</head>
+	<body>
+		<Header />
+		
+		<main class="animate-fade-in">
+			<!-- Hero Section -->
+			<section class="hero-section">
+				<div class="hero-content">
+					<div class="availability-badge">
+						<span class="pulse-dot"></span>
+						<span>Available for AI & Software Engineering Roles</span>
+					</div>
+					<h1 class="hero-title">
+						Abdul Haque<br />
+						<span class="gradient-text">Yahaya Yelpoea</span>
+					</h1>
+					<p class="hero-subtitle">
+						AI Engineer & Software Developer
+					</p>
+					<p class="hero-desc">
+						Dedicated Computer Science student with a profound interest in leveraging Artificial Intelligence and cloud technology to drive innovation across industries. Experienced in building production systems with Azure, Google Cloud (GCP), Python, Go, and React Native.
+					</p>
+					<div class="hero-actions">
+						<a href="#projects" class="btn btn-primary">
+							View Projects
+							<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+								<line x1="5" y1="12" x2="19" y2="12"></line>
+								<polyline points="12 5 19 12 12 19"></polyline>
+							</svg>
+						</a>
+						<a href="#experience" class="btn btn-secondary">Read Experience</a>
+					</div>
+				</div>
+				
+				<div class="hero-contact-card">
+					<div class="card-header">
+						<h3>Connect</h3>
+						<span class="mono text-muted">INFO.log</span>
+					</div>
+					<div class="card-body">
+						<div class="info-item">
+							<span class="info-label">Email</span>
+							<a href="mailto:yelpoeayahaya@gmail.com" class="info-value">yelpoeayahaya@gmail.com</a>
+						</div>
+						<div class="info-item">
+							<span class="info-label">Phone</span>
+							<span class="info-value">0540552725</span>
+						</div>
+						<div class="info-item">
+							<span class="info-label">LinkedIn</span>
+							<a href="https://www.linkedin.com/in/yelpoea" target="_blank" class="info-value">linkedin.com/in/yelpoea</a>
+						</div>
+						<div class="info-item">
+							<span class="info-label">Location</span>
+							<span class="info-value">Kumasi, Ghana</span>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Quick Highlights Bar -->
+			<section class="highlights-bar">
+				<div class="highlight-item">
+					<span class="highlight-num">1<sup>st</sup></span>
+					<span class="highlight-text">Robotics Competition Winner</span>
+				</div>
+				<div class="highlight-item">
+					<span class="highlight-num">3k+</span>
+					<span class="highlight-text">Application Users Served</span>
+				</div>
+				<div class="highlight-item">
+					<span class="highlight-num">Azure/GCP</span>
+					<span class="highlight-text">Cloud Infrastructure Scaled</span>
+				</div>
+			</section>
+
+			<!-- Projects Section -->
+			<section id="projects" class="section">
+				<div class="section-title">
+					<h2>Projects & Research</h2>
+					<span class="mono text-muted">01 // CODE</span>
+				</div>
+				
+				<div class="projects-grid">
+					<!-- Project 1 -->
+					<div class="project-card">
+						<div class="project-meta">
+							<span class="project-tag mono">Petoi SDK</span>
+							<span class="project-tag mono">C++ / Python</span>
+						</div>
+						<h3>Robotics Competition Winner (Petoi Dog)</h3>
+						<p class="project-desc">
+							Programmed and integrated a Petoi robot dog to successfully navigate and win 1st place in the Thynqbytes Robotics Competition.
+						</p>
+						<ul class="project-bullets">
+							<li>Executed full robot build including assembly, joint/gyroscope calibration.</li>
+							<li>Developed custom autonomous navigation logic using Petoi SDK.</li>
+						</ul>
+					</div>
+
+					<!-- Project 2 -->
+					<div class="project-card">
+						<div class="project-meta">
+							<span class="project-tag mono">React Native</span>
+							<span class="project-tag mono">Google Cloud</span>
+							<span class="project-tag mono">RunPod</span>
+						</div>
+						<h3>Speech Recognition for Cleft Palate (Project Euphonia)</h3>
+						<p class="project-desc">
+							Speech recognition app built during the Google Ghana Hackathon for Low Resourced Languages, tailored to improve voice recognition for Twi-speaking cleft palate patients.
+						</p>
+						<ul class="project-bullets">
+							<li>Fine-tuned and deployed the speech model on Google Cloud and RunPod.</li>
+							<li>Integrated a real-time voice chatbot for conversational practice and patient education.</li>
+							<li>Used custom patient data to iteratively improve model recognition scores.</li>
+						</ul>
+					</div>
+
+					<!-- Project 3 -->
+					<div class="project-card">
+						<div class="project-meta">
+							<span class="project-tag mono">React Native</span>
+							<span class="project-tag mono">Firebase</span>
+							<span class="project-tag mono">AI Moderation</span>
+						</div>
+						<h3>Cloud Chat</h3>
+						<p class="project-desc">
+							Developed a real-time messaging application incorporating advanced AI-powered moderation services for user safety and engagement.
+						</p>
+						<ul class="project-bullets">
+							<li>Integrated real-time sentiment analysis and image recognition for automated content moderation.</li>
+							<li>Configured instant sync, offline caching, and serverless authentication via Firebase.</li>
+						</ul>
+					</div>
+
+					<!-- Project 4 -->
+					<div class="project-card">
+						<div class="project-meta">
+							<span class="project-tag mono">Python</span>
+							<span class="project-tag mono">Scikit-Learn</span>
+						</div>
+						<h3>Document Distance Problem</h3>
+						<p class="project-desc">
+							Algorithm-based project focusing on semantic analysis, quantifying document and text similarities using advanced information retrieval metrics.
+						</p>
+						<ul class="project-bullets">
+							<li>Built custom algorithm in Python using TF-IDF and Cosine Similarity.</li>
+							<li>Optimized vector computations for text distance measurements.</li>
+						</ul>
+					</div>
+				</div>
+			</section>
+
+			<!-- Experience Section -->
+			<section id="experience" class="section">
+				<div class="section-title">
+					<h2>Work Experience</h2>
+					<span class="mono text-muted">02 // TIMELINE</span>
+				</div>
+
+				<div class="timeline">
+					<!-- Exp 1 -->
+					<div class="timeline-item">
+						<div class="timeline-header">
+							<div class="role-info">
+								<h3>AI Engineer</h3>
+								<span class="company">ACCEDE, Ghana</span>
+							</div>
+							<span class="timeline-date mono">AUG 2025 – FEB 2026</span>
+						</div>
+						<ul class="timeline-bullets">
+							<li>Managed and scaled LLM deployments on Azure to support high-throughput inference workloads.</li>
+							<li>Developed custom Python and Go integration tools to embed AI models within a live EdTech project serving public schools in Ethiopia.</li>
+							<li>Integrated AI functionalities into diverse customer enterprise systems, contributing to end-to-end software solutions.</li>
+						</ul>
+					</div>
+
+					<!-- Exp 2 -->
+					<div class="timeline-item">
+						<div class="timeline-header">
+							<div class="role-info">
+								<h3>Software Engineer</h3>
+								<span class="company">Asap Studies, Ghana</span>
+							</div>
+							<span class="timeline-date mono">SEPT 2024 – SEPT 2025</span>
+						</div>
+						<ul class="timeline-bullets">
+							<li>Designed, built, and deployed a secure payment system that successfully served over 3,000+ active application users.</li>
+							<li>Proactively managed Google Cloud (GCP) deployments and optimized cloud resource allocation to reduce query and database costs.</li>
+							<li>Engineered and launched an integrated plagiarism and AI detection service to screen and verify tutor-submitted documents.</li>
+						</ul>
+					</div>
+
+					<!-- Exp 3 -->
+					<div class="timeline-item">
+						<div class="timeline-header">
+							<div class="role-info">
+								<h3>Junior Frontend Developer</h3>
+								<span class="company">Asap Studies, Ghana</span>
+							</div>
+							<span class="timeline-date mono">SEPT 2023 – AUG 2024</span>
+						</div>
+						<ul class="timeline-bullets">
+							<li>Led responsive front-end development (HTML, CSS, Angular) for asapstudies.com, boosting visitor engagement by 25%.</li>
+							<li>Established modern front-end development practices, component architectures, and streamlined collaboration using Git workflows.</li>
+							<li>Enhanced website search engine optimization (SEO) to improve web discovery and organic acquisition channels.</li>
+						</ul>
+					</div>
+				</div>
+			</section>
+
+			<!-- Skills Section -->
+			<section id="skills" class="section">
+				<div class="section-title">
+					<h2>Technical Skills</h2>
+					<span class="mono text-muted">03 // STACK</span>
+				</div>
+
+				<div class="skills-grid">
+					<div class="skills-category">
+						<h3>Languages</h3>
+						<div class="tags-cloud">
+							<span class="tag">Python</span>
+							<span class="tag">TypeScript</span>
+							<span class="tag">Golang</span>
+							<span class="tag">HTML/CSS</span>
+							<span class="tag">SQL</span>
+							<span class="tag">Java</span>
+						</div>
+					</div>
+
+					<div class="skills-category">
+						<h3>Frameworks & Libs</h3>
+						<div class="tags-cloud">
+							<span class="tag">FastAPI</span>
+							<span class="tag">Angular</span>
+							<span class="tag">Ionic</span>
+							<span class="tag">React / React Native</span>
+							<span class="tag">Echo (Go)</span>
+							<span class="tag">Next.js</span>
+							<span class="tag">JUnit</span>
+						</div>
+					</div>
+
+					<div class="skills-category">
+						<h3>AI/ML & Data</h3>
+						<div class="tags-cloud">
+							<span class="tag">Scikit Learn</span>
+							<span class="tag">FastAI</span>
+							<span class="tag">PyTorch</span>
+							<span class="tag">NumPy</span>
+							<span class="tag">Pandas</span>
+							<span class="tag">Matplotlib</span>
+							<span class="tag">Hugging Face</span>
+							<span class="tag">Google Colab</span>
+						</div>
+					</div>
+
+					<div class="skills-category">
+						<h3>Cloud, DevOps & DBs</h3>
+						<div class="tags-cloud">
+							<span class="tag">Azure</span>
+							<span class="tag">Google Cloud (GCP)</span>
+							<span class="tag">Git & GitHub</span>
+							<span class="tag">Docker</span>
+							<span class="tag">Linux</span>
+							<span class="tag">MySQL</span>
+							<span class="tag">MongoDB</span>
+							<span class="tag">Redis</span>
+							<span class="tag">RabbitMQ</span>
+							<span class="tag">Firebase</span>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Education & Volunteering Grid -->
+			<div class="edu-vol-grid">
+				<!-- Education -->
+				<section class="section">
+					<div class="section-title">
+						<h2>Education</h2>
+						<span class="mono text-muted">04 // ACADEMICS</span>
+					</div>
+					
+					<div class="card-list">
+						<div class="edu-card">
+							<div class="edu-header">
+								<h3>Kwame Nkrumah University of Science and Technology (KNUST)</h3>
+								<span class="mono date-span">2023 – 2026</span>
+							</div>
+							<p class="edu-sub">BSc. Computer Science</p>
+							<p class="text-muted">Kumasi, Ghana</p>
+						</div>
+
+						<div class="edu-card">
+							<div class="edu-header">
+								<h3>T.I Ahmadiyya Senior High School</h3>
+								<span class="mono date-span">2019 – 2022</span>
+							</div>
+							<p class="edu-sub">W.A.S.S.C.E (General Science)</p>
+							<p class="text-muted">Kumasi, Ghana</p>
+						</div>
+					</div>
+
+					<div style="margin-top: 2rem;">
+						<h3 style="margin-bottom: 1rem; font-size: 1.15rem;" class="mono">Certifications</h3>
+						<div class="cert-item">
+							<span class="mono text-primary">&#8226; Programming with Google Go</span>
+							<span class="text-muted">— Coursera</span>
+						</div>
+						<div class="cert-item" style="margin-top: 0.5rem;">
+							<span class="mono text-primary">&#8226; Introduction to LLMs</span>
+							<span class="text-muted">— Coursera</span>
+						</div>
+					</div>
+				</section>
+
+				<!-- Volunteering & Activities -->
+				<section class="section">
+					<div class="section-title">
+						<h2>Activities</h2>
+						<span class="mono text-muted">05 // COMMUNITY</span>
+					</div>
+
+					<div class="card-list">
+						<div class="edu-card">
+							<div class="edu-header">
+								<h3>Optimus Technologies</h3>
+								<span class="mono date-span">May 2020</span>
+							</div>
+							<p class="project-desc">
+								Collaborated with a team of seven students on campus to design, discuss, and develop innovative software solutions, applying classroom concepts to practical challenges.
+							</p>
+						</div>
+
+						<div class="edu-card">
+							<div class="edu-header">
+								<h3>Community Tech Outreach</h3>
+								<span class="mono date-span">Ongoing</span>
+							</div>
+							<p class="project-desc">
+								Collaborated with KNUST professors and students to teach robotics, basic programming, and AI applications to junior and senior high school students in less developed communities across Ghana.
+							</p>
+						</div>
+					</div>
+				</section>
+			</div>
+
+			<!-- Latest Blog Posts -->
+			{latestPosts.length > 0 && (
+				<section class="section latest-blog-section">
+					<div class="section-title">
+						<h2>From the Blog</h2>
+						<a href="/blog" class="mono view-all-link">View All Posts &rarr;</a>
+					</div>
+					<div class="latest-posts-grid">
+						{latestPosts.map((post) => (
+							<a href={`/blog/${post.id}/`} class="latest-post-card">
+								<span class="post-date mono">
+									<FormattedDate date={post.data.pubDate} />
+								</span>
+								<h3>{post.data.title}</h3>
+								<p class="post-description">{post.data.description}</p>
+								<span class="read-more-btn mono">Read Post &rarr;</span>
+							</a>
+						))}
+					</div>
+				</section>
+			)}
+		</main>
+
+		<Footer />
+	</body>
+</html>
+
+<style>
+	/* Hero Layout */
+	.hero-section {
+		display: grid;
+		grid-template-columns: 1.6fr 1fr;
+		gap: 3.5rem;
+		align-items: center;
+		margin-bottom: 5rem;
+	}
+
+	.hero-content {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.availability-badge {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.35rem 0.75rem;
+		background-color: var(--bg-secondary);
+		border: 1px solid var(--border-color);
+		border-radius: 9999px;
+		font-size: 0.8rem;
+		font-weight: 500;
+		color: var(--text-primary);
+		margin-bottom: 1.5rem;
+		font-family: var(--font-mono);
+	}
+
+	.pulse-dot {
+		width: 8px;
+		height: 8px;
+		background-color: #22c55e;
+		border-radius: 50%;
+		display: inline-block;
+		box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+		animation: pulse 2s infinite;
+	}
+
+	@keyframes pulse {
+		0% {
+			transform: scale(0.95);
+			box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+		}
+		70% {
+			transform: scale(1);
+			box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
+		}
+		100% {
+			transform: scale(0.95);
+			box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+		}
+	}
+
+	.hero-title {
+		font-size: 3.75rem;
+		line-height: 1.1;
+		margin-bottom: 1rem;
+		letter-spacing: -0.04em;
+	}
+
+	.hero-title .gradient-text {
+		color: var(--text-tertiary);
+		font-weight: 500;
+	}
+
+	.hero-subtitle {
+		font-size: 1.5rem;
+		font-weight: 600;
+		color: var(--text-primary);
+		margin-bottom: 1rem;
+		font-family: var(--font-mono);
+		letter-spacing: -0.02em;
+	}
+
+	.hero-desc {
+		font-size: 1.1rem;
+		color: var(--text-secondary);
+		margin-bottom: 2rem;
+		max-width: 600px;
+	}
+
+	.hero-actions {
+		display: flex;
+		gap: 1rem;
+	}
+
+	/* Hero Contact Card */
+	.hero-contact-card {
+		background-color: var(--card-bg);
+		border: 1px solid var(--border-color);
+		border-radius: var(--radius-lg);
+		overflow: hidden;
+		box-shadow: var(--shadow-md);
+		transition: var(--transition);
+	}
+
+	.hero-contact-card:hover {
+		border-color: var(--text-primary);
+		box-shadow: var(--shadow-lg);
+	}
+
+	.card-header {
+		padding: 1.25rem 1.5rem;
+		border-bottom: 1px solid var(--border-color);
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		background-color: var(--bg-secondary);
+	}
+
+	.card-header h3 {
+		margin-bottom: 0;
+		font-size: 1.1rem;
+		font-weight: 600;
+	}
+
+	.card-body {
+		padding: 1.5rem;
+		display: flex;
+		flex-direction: column;
+		gap: 1.25rem;
+	}
+
+	.info-item {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+	}
+
+	.info-label {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		text-transform: uppercase;
+		color: var(--text-tertiary);
+		letter-spacing: 0.05em;
+	}
+
+	.info-value {
+		color: var(--text-primary);
+		font-weight: 500;
+		font-size: 0.95rem;
+		word-break: break-all;
+	}
+
+	/* Highlights Bar */
+	.highlights-bar {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 1.5rem;
+		border-top: 1px solid var(--border-color);
+		border-bottom: 1px solid var(--border-color);
+		padding: 2.5rem 0;
+		margin-bottom: 5rem;
+	}
+
+	.highlight-item {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.25rem;
+		padding: 0 1rem;
+		border-left: 1px solid var(--border-color);
+	}
+
+	.highlight-item:first-child {
+		border-left: none;
+		padding-left: 0;
+	}
+
+	.highlight-num {
+		font-size: 1.75rem;
+		font-weight: 700;
+		color: var(--text-primary);
+		font-family: var(--font-mono);
+	}
+
+	.highlight-text {
+		font-size: 0.9rem;
+		color: var(--text-secondary);
+	}
+
+	/* Projects Grid */
+	.projects-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+		gap: 1.5rem;
+	}
+
+	.project-card {
+		background-color: var(--card-bg);
+		border: 1px solid var(--border-color);
+		border-radius: var(--radius-lg);
+		padding: 2rem;
+		transition: var(--transition);
+		display: flex;
+		flex-direction: column;
+	}
+
+	.project-card:hover {
+		border-color: var(--text-primary);
+		transform: translateY(-2px);
+		box-shadow: var(--shadow-md);
+	}
+
+	.project-meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-bottom: 1.25rem;
+	}
+
+	.project-tag {
+		font-size: 0.75rem;
+		background-color: var(--bg-secondary);
+		border: 1px solid var(--border-color);
+		color: var(--text-secondary);
+		padding: 0.2rem 0.5rem;
+		border-radius: var(--radius-sm);
+	}
+
+	.project-card h3 {
+		font-size: 1.25rem;
+		margin-bottom: 0.75rem;
+		line-height: 1.3;
+	}
+
+	.project-desc {
+		font-size: 0.95rem;
+		color: var(--text-secondary);
+		margin-bottom: 1.25rem;
+		flex-grow: 1;
+	}
+
+	.project-bullets {
+		padding-left: 1.15rem;
+		margin-bottom: 0;
+		font-size: 0.9rem;
+		color: var(--text-secondary);
+	}
+
+	.project-bullets li {
+		margin-bottom: 0.35rem;
+	}
+
+	/* Timeline Experience */
+	.timeline {
+		position: relative;
+		border-left: 1px solid var(--border-color);
+		padding-left: 2rem;
+		margin-left: 0.5rem;
+	}
+
+	.timeline-item {
+		position: relative;
+		margin-bottom: 3.5rem;
+	}
+
+	.timeline-item:last-child {
+		margin-bottom: 1rem;
+	}
+
+	.timeline-item::before {
+		content: '';
+		position: absolute;
+		left: -2.375rem;
+		top: 0.45rem;
+		width: 0.65rem;
+		height: 0.65rem;
+		border-radius: 50%;
+		background-color: var(--bg-primary);
+		border: 2.5px solid var(--text-primary);
+		transition: var(--transition);
+	}
+
+	.timeline-item:hover::before {
+		background-color: var(--text-primary);
+		transform: scale(1.2);
+	}
+
+	.timeline-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-bottom: 1rem;
+	}
+
+	.role-info h3 {
+		font-size: 1.35rem;
+		margin-bottom: 0.25rem;
+	}
+
+	.company {
+		font-size: 0.95rem;
+		font-weight: 500;
+		color: var(--text-primary);
+		font-family: var(--font-mono);
+	}
+
+	.timeline-date {
+		font-size: 0.85rem;
+		color: var(--text-secondary);
+		background-color: var(--bg-secondary);
+		padding: 0.25rem 0.6rem;
+		border-radius: var(--radius-sm);
+		border: 1px solid var(--border-color);
+	}
+
+	.timeline-bullets {
+		padding-left: 1.15rem;
+		margin-bottom: 0;
+	}
+
+	.timeline-bullets li {
+		margin-bottom: 0.5rem;
+		font-size: 0.95rem;
+		color: var(--text-secondary);
+	}
+
+	/* Skills Section */
+	.skills-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+		gap: 2rem;
+	}
+
+	.skills-category h3 {
+		font-size: 1.1rem;
+		font-weight: 600;
+		margin-bottom: 1.25rem;
+		font-family: var(--font-mono);
+		border-bottom: 1px solid var(--border-color);
+		padding-bottom: 0.5rem;
+	}
+
+	.tags-cloud {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+
+	.tags-cloud .tag {
+		font-size: 0.85rem;
+		background-color: var(--bg-secondary);
+		border: 1px solid var(--border-color);
+		color: var(--text-primary);
+		padding: 0.3rem 0.6rem;
+		border-radius: var(--radius-md);
+		transition: var(--transition);
+	}
+
+	.tags-cloud .tag:hover {
+		border-color: var(--text-primary);
+		background-color: var(--bg-tertiary);
+	}
+
+	/* Education and Volunteering Grid */
+	.edu-vol-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 3.5rem;
+	}
+
+	.card-list {
+		display: flex;
+		flex-direction: column;
+		gap: 1.75rem;
+	}
+
+	.edu-card {
+		padding-bottom: 1.5rem;
+		border-bottom: 1px dashed var(--border-color);
+	}
+
+	.edu-card:last-child {
+		border-bottom: none;
+		padding-bottom: 0;
+	}
+
+	.edu-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start;
+		gap: 1rem;
+		margin-bottom: 0.5rem;
+	}
+
+	.edu-header h3 {
+		font-size: 1.1rem;
+		font-weight: 600;
+		margin-bottom: 0;
+		line-height: 1.4;
+	}
+
+	.date-span {
+		font-size: 0.8rem;
+		color: var(--text-secondary);
+		background-color: var(--bg-secondary);
+		padding: 0.15rem 0.5rem;
+		border-radius: var(--radius-sm);
+		border: 1px solid var(--border-color);
+		white-space: nowrap;
+	}
+
+	.edu-sub {
+		font-weight: 500;
+		color: var(--text-primary);
+		margin-bottom: 0.25rem;
+		font-size: 0.95rem;
+	}
+
+	.cert-item {
+		display: flex;
+		justify-content: space-between;
+		font-size: 0.9rem;
+	}
+
+	/* Blog Section Home */
+	.view-all-link {
+		font-size: 0.85rem;
+		color: var(--text-secondary);
+		transition: var(--transition);
+	}
+
+	.view-all-link:hover {
+		color: var(--text-primary);
+		transform: translateX(3px);
+	}
+
+	.latest-posts-grid {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 1.5rem;
+	}
+
+	.latest-post-card {
+		background-color: var(--card-bg);
+		border: 1px solid var(--border-color);
+		border-radius: var(--radius-lg);
+		padding: 2rem;
+		transition: var(--transition);
+		display: flex;
+		flex-direction: column;
+	}
+
+	.latest-post-card:hover {
+		border-color: var(--text-primary);
+		transform: translateY(-2px);
+		box-shadow: var(--shadow-md);
+		opacity: 1;
+	}
+
+	.post-date {
+		font-size: 0.8rem;
+		color: var(--text-tertiary);
+		margin-bottom: 0.75rem;
+	}
+
+	.latest-post-card h3 {
+		font-size: 1.25rem;
+		margin-bottom: 0.75rem;
+		line-height: 1.3;
+	}
+
+	.post-description {
+		font-size: 0.95rem;
+		color: var(--text-secondary);
+		margin-bottom: 1.5rem;
+		flex-grow: 1;
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+
+	.read-more-btn {
+		font-size: 0.85rem;
+		font-weight: 500;
+		color: var(--text-primary);
+	}
+
+	/* Responsive Media Queries */
+	@media (max-width: 960px) {
+		.hero-section {
+			grid-template-columns: 1fr;
+			gap: 2.5rem;
+		}
+		.hero-contact-card {
+			max-width: 500px;
+		}
+		.edu-vol-grid {
+			grid-template-columns: 1fr;
+			gap: 3rem;
+		}
+	}
+
+	@media (max-width: 768px) {
+		.hero-title {
+			font-size: 2.75rem;
+		}
+		.highlights-bar {
+			grid-template-columns: 1fr;
+			padding: 1.5rem 0;
+			gap: 1rem;
+		}
+		.highlight-item {
+			border-left: none;
+			border-bottom: 1px dashed var(--border-color);
+			padding: 0 0 1rem 0;
+		}
+		.highlight-item:last-child {
+			border-bottom: none;
+			padding-bottom: 0;
+		}
+		.timeline-header {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+		.latest-posts-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

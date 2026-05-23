@@ -1,0 +1,264 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`About | ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
+	</head>
+	<body>
+		<Header />
+		
+		<main class="animate-fade-in">
+			<section class="about-container">
+				<!-- Hero Section -->
+				<header class="about-header">
+					<h1 class="page-title">About Me</h1>
+					<p class="text-muted page-subtitle">
+						The story, the motivation, and the journey of Abdul Haque.
+					</p>
+				</header>
+
+				<!-- Grid Layout -->
+				<div class="about-grid">
+					<div class="about-main">
+						<h2>Background & Philosophy</h2>
+						<p>
+							I am a dedicated Computer Science student at Kwame Nkrumah University of Science and Technology (KNUST), based in Kumasi, Ghana. My fascination with technology is rooted in its potential to democratize access and solve real-world problems. Whether it is engineering a payment portal to serve thousands of users or customizing speech recognition systems for low-resourced languages, I strive to make technology impactful.
+						</p>
+						<p>
+							My approach is simple: write robust code, optimize resources, and stay curious. Over the past few years, I have worked as a Software Engineer and AI Developer, translating complex technical theories into systems that scale.
+						</p>
+
+						<h2>Core Competencies</h2>
+						<div class="competencies-list">
+							<div class="comp-item">
+								<h3>Artificial Intelligence</h3>
+								<p>Experience scaling Large Language Model (LLM) deployments on Microsoft Azure, customizing speech recognition apps, and building intelligent content moderation systems.</p>
+							</div>
+							<div class="comp-item">
+								<h3>Software & Cloud Architecture</h3>
+								<p>Designing secure backend systems, integrating APIs, deploying resources on Google Cloud Platform (GCP) and Azure, and managing containerized applications with Docker.</p>
+							</div>
+							<div class="comp-item">
+								<h3>Frontend Engineering</h3>
+								<p>Crafting responsive, high-performance web applications using HTML, CSS, Angular, and React Native for mobile ecosystems.</p>
+							</div>
+						</div>
+
+						<h2>Current Focus</h2>
+						<p>
+							Currently, I am completing my BSc. in Computer Science at KNUST, Kumasi (expected September 2026). In parallel, I am actively building cloud-native integrations, researching low-resourced language AI models, and participating in tech education outreach initiatives.
+						</p>
+					</div>
+
+					<aside class="about-sidebar">
+						<div class="sidebar-box">
+							<h3>Personal Details</h3>
+							<ul class="details-list mono">
+								<li>
+									<span class="label">Name:</span>
+									<span class="val">Abdul Haque</span>
+								</li>
+								<li>
+									<span class="label">Role:</span>
+									<span class="val">AI & Software Eng.</span>
+								</li>
+								<li>
+									<span class="label">Location:</span>
+									<span class="val">Ghana</span>
+								</li>
+								<li>
+									<span class="label">Uni:</span>
+									<span class="val">KNUST</span>
+								</li>
+							</ul>
+						</div>
+
+						<div class="sidebar-box">
+							<h3>What I Value</h3>
+							<ul class="values-list">
+								<li><strong>Collaboration:</strong> Empowering cross-functional teams and sharing knowledge.</li>
+								<li><strong>Optimisation:</strong> Making systems run faster and cloud costs run lower.</li>
+								<li><strong>Inclusion:</strong> Building localized software and teaching community tech classes.</li>
+							</ul>
+						</div>
+
+						<div class="sidebar-box contact-box">
+							<h3>Get In Touch</h3>
+							<p class="contact-desc">
+								Let's collaborate on AI integrations, software development, or cloud architecture.
+							</p>
+							<a href="mailto:yelpoeayahaya@gmail.com" class="btn btn-primary btn-full">
+								Send an Email
+							</a>
+						</div>
+					</aside>
+				</div>
+			</section>
+		</main>
+
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.about-container {
+		max-width: 960px;
+		margin: 0 auto;
+	}
+
+	.about-header {
+		margin-bottom: 4rem;
+		border-bottom: 1px solid var(--border-color);
+		padding-bottom: 2rem;
+	}
+
+	.page-title {
+		font-size: 3rem;
+		margin-bottom: 0.5rem;
+		letter-spacing: -0.04em;
+	}
+
+	.page-subtitle {
+		font-size: 1.15rem;
+		max-width: 600px;
+	}
+
+	.about-grid {
+		display: grid;
+		grid-template-columns: 1.8fr 1fr;
+		gap: 4rem;
+	}
+
+	.about-main h2 {
+		font-size: 1.5rem;
+		border-bottom: 1px solid var(--border-color);
+		padding-bottom: 0.5rem;
+		margin-top: 2.5rem;
+		margin-bottom: 1.25rem;
+	}
+
+	.about-main h2:first-of-type {
+		margin-top: 0;
+	}
+
+	.about-main p {
+		font-size: 1.05rem;
+		line-height: 1.7;
+		margin-bottom: 1.5rem;
+	}
+
+	.competencies-list {
+		display: flex;
+		flex-direction: column;
+		gap: 1.5rem;
+		margin: 1.5rem 0;
+	}
+
+	.comp-item h3 {
+		font-size: 1.1rem;
+		font-family: var(--font-mono);
+		margin-bottom: 0.35rem;
+		color: var(--text-primary);
+	}
+
+	.comp-item p {
+		font-size: 0.95rem;
+		line-height: 1.5;
+		margin-bottom: 0;
+		color: var(--text-secondary);
+	}
+
+	/* Sidebar styling */
+	.about-sidebar {
+		display: flex;
+		flex-direction: column;
+		gap: 2rem;
+	}
+
+	.sidebar-box {
+		background-color: var(--card-bg);
+		border: 1px solid var(--border-color);
+		border-radius: var(--radius-lg);
+		padding: 1.75rem;
+	}
+
+	.sidebar-box h3 {
+		font-size: 1rem;
+		font-weight: 600;
+		margin-bottom: 1rem;
+		border-bottom: 1px dashed var(--border-color);
+		padding-bottom: 0.5rem;
+		font-family: var(--font-mono);
+	}
+
+	.details-list {
+		list-style: none;
+		padding-left: 0;
+		margin-bottom: 0;
+		font-size: 0.85rem;
+	}
+
+	.details-list li {
+		display: flex;
+		justify-content: space-between;
+		padding: 0.35rem 0;
+		border-bottom: 1px solid var(--bg-secondary);
+	}
+
+	.details-list li:last-child {
+		border-bottom: none;
+	}
+
+	.details-list .label {
+		color: var(--text-tertiary);
+	}
+
+	.details-list .val {
+		color: var(--text-primary);
+		font-weight: 500;
+	}
+
+	.values-list {
+		list-style: none;
+		padding-left: 0;
+		margin-bottom: 0;
+		font-size: 0.9rem;
+	}
+
+	.values-list li {
+		margin-bottom: 0.75rem;
+	}
+
+	.values-list li:last-child {
+		margin-bottom: 0;
+	}
+
+	.contact-box {
+		border-color: var(--text-primary);
+	}
+
+	.contact-desc {
+		font-size: 0.9rem;
+		margin-bottom: 1.25rem;
+	}
+
+	.btn-full {
+		width: 100%;
+	}
+
+	@media (max-width: 860px) {
+		.about-grid {
+			grid-template-columns: 1fr;
+			gap: 3rem;
+		}
+		.about-sidebar {
+			max-width: 500px;
+		}
+	}
+</style>

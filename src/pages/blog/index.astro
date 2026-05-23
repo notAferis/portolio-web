@@ -1,0 +1,232 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../../components/BaseHead.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../../consts';
+
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`Blog | ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
+	</head>
+	<body>
+		<Header />
+		<main class="animate-fade-in">
+			<section class="blog-header">
+				<h1 class="page-title">Writing & Insights</h1>
+				<p class="text-muted page-subtitle">
+					Deep dives into Artificial Intelligence, software engineering, and technical explorations.
+				</p>
+			</section>
+
+			<section class="posts-section">
+				{posts.length === 0 ? (
+					<div class="empty-state">
+						<p>No posts published yet. Stay tuned!</p>
+					</div>
+				) : (
+					<div class="posts-grid">
+						{posts.map((post, index) => {
+							const isFeatured = index === 0;
+							return (
+								<article class:list={['post-card', { 'featured-post': isFeatured }]}>
+									<a href={`/blog/${post.id}/`} class="post-link">
+										{post.data.heroImage && (
+											<div class="image-wrapper">
+												<img src={post.data.heroImage.src} alt="" loading="lazy" class="post-image" />
+											</div>
+										)}
+										<div class="post-content">
+											<span class="post-date mono">
+												<FormattedDate date={post.data.pubDate} />
+											</span>
+											<h2 class="post-title">{post.data.title}</h2>
+											<p class="post-excerpt">{post.data.description}</p>
+											<span class="read-more mono">Read Article &rarr;</span>
+										</div>
+									</a>
+								</article>
+							);
+						})}
+					</div>
+				)}
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.blog-header {
+		margin-bottom: 4rem;
+		border-bottom: 1px solid var(--border-color);
+		padding-bottom: 2rem;
+	}
+
+	.page-title {
+		font-size: 3rem;
+		margin-bottom: 0.5rem;
+		letter-spacing: -0.04em;
+	}
+
+	.page-subtitle {
+		font-size: 1.15rem;
+		max-width: 600px;
+	}
+
+	.posts-grid {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 2.5rem;
+	}
+
+	.post-card {
+		background-color: var(--card-bg);
+		border: 1px solid var(--border-color);
+		border-radius: var(--radius-lg);
+		overflow: hidden;
+		transition: var(--transition);
+	}
+
+	.post-card:hover {
+		border-color: var(--text-primary);
+		transform: translateY(-2px);
+		box-shadow: var(--shadow-md);
+	}
+
+	.post-link {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		color: inherit;
+	}
+
+	.post-link:hover {
+		opacity: 1;
+	}
+
+	.image-wrapper {
+		width: 100%;
+		aspect-ratio: 16/9;
+		overflow: hidden;
+		background-color: var(--bg-secondary);
+		border-bottom: 1px solid var(--border-color);
+	}
+
+	.post-image {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.post-card:hover .post-image {
+		transform: scale(1.03);
+	}
+
+	.post-content {
+		padding: 2rem;
+		display: flex;
+		flex-direction: column;
+		flex-grow: 1;
+	}
+
+	.post-date {
+		font-size: 0.8rem;
+		color: var(--text-tertiary);
+		margin-bottom: 0.75rem;
+	}
+
+	.post-title {
+		font-size: 1.5rem;
+		margin-bottom: 0.75rem;
+		line-height: 1.3;
+		color: var(--text-primary);
+	}
+
+	.post-excerpt {
+		font-size: 0.95rem;
+		color: var(--text-secondary);
+		margin-bottom: 1.5rem;
+		flex-grow: 1;
+		line-height: 1.6;
+	}
+
+	.read-more {
+		font-size: 0.85rem;
+		font-weight: 500;
+		color: var(--text-primary);
+	}
+
+	/* Featured Post Styling (Spans 2 columns on desktop) */
+	.featured-post {
+		grid-column: span 2;
+	}
+
+	.featured-post .post-link {
+		flex-direction: row;
+	}
+
+	.featured-post .image-wrapper {
+		width: 55%;
+		aspect-ratio: auto;
+		border-bottom: none;
+		border-right: 1px solid var(--border-color);
+	}
+
+	.featured-post .post-content {
+		width: 45%;
+		padding: 2.5rem;
+		justify-content: center;
+	}
+
+	.featured-post .post-title {
+		font-size: 2rem;
+	}
+
+	.empty-state {
+		text-align: center;
+		padding: 4rem 2rem;
+		border: 1px dashed var(--border-color);
+		border-radius: var(--radius-lg);
+	}
+
+	@media (max-width: 960px) {
+		.featured-post .post-link {
+			flex-direction: column;
+		}
+		.featured-post .image-wrapper {
+			width: 100%;
+			aspect-ratio: 16/9;
+			border-right: none;
+			border-bottom: 1px solid var(--border-color);
+		}
+		.featured-post .post-content {
+			width: 100%;
+			padding: 2rem;
+		}
+		.featured-post .post-title {
+			font-size: 1.5rem;
+		}
+	}
+
+	@media (max-width: 768px) {
+		.page-title {
+			font-size: 2.5rem;
+		}
+		.posts-grid {
+			grid-template-columns: 1fr;
+			gap: 1.5rem;
+		}
+		.featured-post {
+			grid-column: span 1;
+		}
+	}
+</style>
